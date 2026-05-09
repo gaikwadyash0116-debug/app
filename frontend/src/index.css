@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts - Plus Jakarta Sans for modern professional recruitment feel */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #f7f9fc;
+    color: #0f172a;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 221 83% 53%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        --accent: 210 40% 96%;
+        --accent-foreground: 222 47% 11%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 221 83% 53%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Custom role color tokens */
+.role-company { --role: 221 83% 53%; --role-bg: 221 100% 97%; }
+.role-student { --role: 142 71% 45%; --role-bg: 142 76% 96%; }
+.role-admin { --role: 217 91% 30%; --role-bg: 217 91% 95%; }
+.role-ai { --role: 262 83% 58%; --role-bg: 262 100% 97%; }
+.role-shortlist { --role: 24 95% 53%; --role-bg: 24 100% 96%; }
+
+.gradient-blue {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+}
+.gradient-green {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+.gradient-purple {
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+}
+.gradient-orange {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+.gradient-navy {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeInUp 0.5s ease-out forwards; }
+
+@keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+    70% { box-shadow: 0 0 0 16px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+.pulse-ring { animation: pulseRing 2s infinite; }
+
+/* Skill pill styles */
+.skill-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease;
+}
+.skill-pill:hover { transform: translateY(-1px); }
+.skill-pill-matched {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+.skill-pill-missing {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+.skill-pill-neutral {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
