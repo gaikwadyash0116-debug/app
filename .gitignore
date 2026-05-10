@@ -1,7 +1,9 @@
 node_modules/
 frontend/node_modules/
 backend/node_modules/
+backend/venv/
+venv/
 .env
 dist/
 build/
-
+__pycache__/
